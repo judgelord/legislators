@@ -43,7 +43,7 @@ A tibble (data frame) with a row for each match containing the following variabl
 \item{data_id}{the row number in \code{data} corresponding to the given match}
 \item{icpsr}{the ICPSR ID associated with the matched member}
 \item{bioname}{the ICSPR-assigned name of the matched member}
-\item{speaker}{the original input text before processing, under the name specified by \code{col_name}}
+\item{speaker}{the original input text before processing, unless the name specified by \code{col_name} is reserved for match metadata}
 \item{congress}{the congress associated with the matched member}
 \item{chamber}{the chamber associated with the matched member}
 \item{state_abbrev}{the state (abbreviated) associated with the matched member}

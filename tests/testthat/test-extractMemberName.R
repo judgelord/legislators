@@ -24,3 +24,14 @@ test_that("each match retains the source text and other input columns", {
   expect_identical(result$text, input$text[result$data_id])
   expect_identical(result$speaker, input$speaker[result$data_id])
 })
+
+test_that("reserved output columns retain their metadata", {
+  metadata <- list(chamber = "Senate", state_abbrev = "MA", congress = 116)
+  for (key in names(metadata)) {
+    result <- extractMemberName("Elizabeth Warren", col_name = key,
+                                members = ma_senators, congress = 116,
+                                chamber = "Senate", state = "MA",
+                                typos = NULL, verbose = FALSE)
+    expect_equal(result[[key]], metadata[[key]])
+  }
+})
