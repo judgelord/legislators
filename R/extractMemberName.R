@@ -15,7 +15,7 @@
 #'   \item{data_id}{the row number in `data` corresponding to the given match}
 #'   \item{icpsr}{the ICPSR ID associated with the matched member}
 #'   \item{bioname}{the ICSPR-assigned name of the matched member}
-#'   \item{speaker}{the original value used to find matches after processing}
+#'   \item{speaker}{the original input text before processing, under the name specified by `col_name`}
 #'   \item{congress}{the congress associated with the matched member}
 #'   \item{chamber}{the chamber associated with the matched member}
 #'   \item{state_abbrev}{the state (abbreviated) associated with the matched member}
@@ -108,6 +108,8 @@ extractMemberName <- function(data,
   }
   congress <- process_congress(congress, col_name, data, members)
 
+  original_text <- data[[col_name]]
+
   chamber <- process_chamber(chamber, col_name, data, members)
 
   if (!is.null(chamber)) {
@@ -147,6 +149,9 @@ extractMemberName <- function(data,
                                   cl = cl))
 
   data <- dplyr::distinct(data)
+
+  # A source row can appear more than once or move when grouped by congress.
+  data[[col_name]] <- original_text[data$data_id]
 
   data <- data[c("data_id", "icpsr", "bioname", "last_name", "first_name", "congress",
                  "chamber", "state_abbrev", "district_code",
